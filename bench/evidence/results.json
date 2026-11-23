@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "threshold": 2.0,
+  "overall_speedup": 18.94320916583475,
+  "metric": "loop_ns",
+  "runs": 5,
+  "warmup": 1,
+  "machine": {
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "cpu": "",
+    "python": "3.14.4"
+  },
+  "results": [
+    {
+      "case": "corpus",
+      "source_median_s": 0.342223944,
+      "target_median_s": 0.018065785,
+      "source_p95_s": 0.357006669,
+      "target_p95_s": 0.018224554,
+      "speedup": 18.94320916583475
+    }
+  ]
+}
