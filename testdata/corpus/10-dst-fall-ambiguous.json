@@ -1,0 +1,13 @@
+{
+  "now": "2026-11-01T06:30:00.000Z",
+  "timeZone": "America/New_York",
+  "inviteeDate": "2026-11-01T00:00:00.000Z",
+  "frequency": 20,
+  "eventLength": 20,
+  "offsetStart": 0,
+  "minimumBookingNotice": 0,
+  "showOptimizedSlots": null,
+  "dateRanges": [
+    {"start": "2026-11-01T05:00:00.000Z", "end": "2026-11-01T09:00:00.000Z"}
+  ]
+}

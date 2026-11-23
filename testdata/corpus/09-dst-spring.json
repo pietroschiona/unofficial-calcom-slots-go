@@ -1,0 +1,13 @@
+{
+  "now": "2026-03-29T00:00:00.000Z",
+  "timeZone": "Europe/Rome",
+  "inviteeDate": "2026-03-29T00:00:00.000Z",
+  "frequency": 25,
+  "eventLength": 25,
+  "offsetStart": 0,
+  "minimumBookingNotice": 0,
+  "showOptimizedSlots": null,
+  "dateRanges": [
+    {"start": "2026-03-29T00:30:00.000Z", "end": "2026-03-29T04:00:00.000Z"}
+  ]
+}

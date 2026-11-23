@@ -1,0 +1,19 @@
+unofficial-calcom-slots-go
+Copyright (c) 2026 Pietro Schiona
+
+This port is derived from cal.com, Copyright (c) 2020-present Cal.com, Inc.,
+licensed under the MIT License. The upstream licence text is reproduced verbatim
+in LICENSE.
+
+The following files are unmodified copies of upstream code:
+
+  bench/ts/upstream/slots.ts
+  bench/ts/upstream/dayjs/index.ts
+  bench/ts/upstream/dayjs/plugins/business-days-plugin.ts
+  bench/ts/upstream/lib-dayjs/index.ts
+  bench/ts/upstream/lib-dayjs/timeZone.schema.ts
+
+The Go implementation in port/ is an independent translation of the behaviour
+of the upstream file above.
+
+This project is not affiliated with, endorsed by, or sponsored by Cal.com, Inc.

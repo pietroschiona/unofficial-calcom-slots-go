@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": false,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@calcom/dayjs": ["upstream/dayjs/index.ts"],
+      "@calcom/lib/dayjs": ["upstream/lib-dayjs/index.ts"],
+      "@calcom/lib/sentryWrapper": ["upstream/lib-sentryWrapper.ts"]
+    }
+  },
+  "include": ["*.ts", "upstream/**/*.ts"]
+}
