@@ -1,7 +1,7 @@
 {
-  "claim": "about 18x",
-  "median": 18.33,
-  "observed": [18.3, 18.9],
+  "claim": "about 13x",
+  "median": 13.34,
+  "observed": [13.34],
   "metric": "loop_ns",
   "runs": 20,
   "host": "Linux 7.0.0-43-generic x86_64, Go 1.25.1",

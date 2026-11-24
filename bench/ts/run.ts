@@ -61,20 +61,40 @@ export function loadScenario(path: string): Scenario {
   return JSON.parse(fs.readFileSync(path, "utf8")) as Scenario;
 }
 
+export type Prepared = { nowMs: number; input: any };
+
+/**
+ * Build the arguments getSlots receives. Kept out of the benchmark timer so the
+ * two sides measure the same work: parse/build once, then compute slots.
+ */
+export async function prepare(scenario: Scenario): Promise<Prepared> {
+  const { dayjs } = await loadDeps();
+  return {
+    nowMs: Date.parse(scenario.now),
+    input: {
+      inviteeDate: dayjs.utc(scenario.inviteeDate).tz(scenario.timeZone),
+      frequency: scenario.frequency,
+      eventLength: scenario.eventLength,
+      minimumBookingNotice: scenario.minimumBookingNotice,
+      offsetStart: scenario.offsetStart ?? 0,
+      showOptimizedSlots: scenario.showOptimizedSlots,
+      datesOutOfOffice: scenario.datesOutOfOffice,
+      datesOutOfOfficeTimeZone: scenario.datesOutOfOfficeTimeZone,
+      dateRanges: scenario.dateRanges.map((r) => ({ start: dayjs.utc(r.start), end: dayjs.utc(r.end) })),
+    },
+  };
+}
+
+/** Run the upstream getSlots with the scenario's clock pinned. */
+export async function compute(prepared: Prepared): Promise<any[]> {
+  currentNowMs = prepared.nowMs;
+  const { getSlots } = await loadDeps();
+  return getSlots(prepared.input);
+}
+
 export async function getSlotItems(scenario: Scenario): Promise<Record<string, unknown>[]> {
   currentNowMs = Date.parse(scenario.now);
-  const { dayjs, getSlots } = await loadDeps();
-  const slots = getSlots({
-    inviteeDate: dayjs.utc(scenario.inviteeDate).tz(scenario.timeZone),
-    frequency: scenario.frequency,
-    eventLength: scenario.eventLength,
-    minimumBookingNotice: scenario.minimumBookingNotice,
-    offsetStart: scenario.offsetStart ?? 0,
-    showOptimizedSlots: scenario.showOptimizedSlots,
-    datesOutOfOffice: scenario.datesOutOfOffice,
-    datesOutOfOfficeTimeZone: scenario.datesOutOfOfficeTimeZone,
-    dateRanges: scenario.dateRanges.map((r) => ({ start: dayjs.utc(r.start), end: dayjs.utc(r.end) })),
-  });
+  const slots = await compute(await prepare(scenario));
   const out = slots.map((s: any) => {
     const item: Record<string, unknown> = { time: s.time.toISOString() };
     if (s.away) item.away = s.away;

@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/pietroschiona/unofficial-calcom-slots-go/slots"
+	"github.com/pietroschiona/unofficial-calcom-slots-go/port/slots"
 )
 
 func main() {

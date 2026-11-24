@@ -1,8 +1,9 @@
-// Benchmark: run the upstream getSlots over a scenario corpus and report the
-// in-process loop time as loop_ns.
+// Benchmark: run the upstream getSlots over pre-built scenario inputs and
+// report the in-process loop time as loop_ns. Inputs are built once, outside
+// the timer, so this measures slot computation — the same work as the Go bench.
 import fs from "node:fs";
 import path from "node:path";
-import { getSlotItems, loadScenario } from "./run";
+import { compute, loadScenario, prepare } from "./run";
 
 const [target, repeatRaw] = process.argv.slice(2);
 const repeat = Number(repeatRaw);
@@ -20,16 +21,17 @@ if (files.length === 0) {
 }
 
 const scenarios = files.map((f) => loadScenario(f));
+const prepared = await Promise.all(scenarios.map(prepare));
 let perRound = 0;
-for (const scenario of scenarios) {
-  perRound += (await getSlotItems(scenario)).length;
+for (const input of prepared) {
+  perRound += (await compute(input)).length;
 }
 
 let checksum = 0;
 const start = process.hrtime.bigint();
 for (let round = 0; round < repeat; round++) {
-  for (const scenario of scenarios) {
-    checksum += (await getSlotItems(scenario)).length;
+  for (const input of prepared) {
+    checksum += (await compute(input)).length;
   }
 }
 const loopNs = Number(process.hrtime.bigint() - start);

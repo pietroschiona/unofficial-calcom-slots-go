@@ -2,7 +2,7 @@
   "host": "Linux 7.0.0-43-generic x86_64, Go 1.25.1",
   "entries": [
     {
-      "claim": "about 18x",
+      "claim": "about 13x",
       "command": "./bench/run.sh",
       "artifact": "bench/evidence/results.json",
       "date": "2026-11-24"

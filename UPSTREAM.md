@@ -4,6 +4,19 @@
 - Commit: `ae027bb70e694e2d2c44569f398d6cbcee0389b1` (main, 2026-11-13)
 - Licence: MIT (`LICENSE`, byte-identical to upstream)
 
+## License check
+
+`LICENSE` is byte-identical to upstream at the pinned commit. Checked
+2026-11-24:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/calcom/cal.com/ae027bb70e694e2d2c44569f398d6cbcee0389b1/LICENSE | sha256sum
+# 95f3d2c4bf316ccec41144d528fb9902de0bf91c635cc404bd94c7f7ebac321c
+```
+
+This is the licence at the pinned commit, not a claim about later revisions of
+the project.
+
 ## Files vendored byte-identically
 
 | File in this repo | Upstream path | SHA-256 |

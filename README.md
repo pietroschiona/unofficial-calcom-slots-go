@@ -28,7 +28,9 @@ flowchart LR
 
 Both sides receive the same scenario. The expected bytes were recorded from
 the upstream TypeScript running through the pinned harness before the port
-existed; the comparison is byte for byte, including the exit code.
+existed; the comparison is byte for byte, and the exit code is compared too
+when a case records one in `testdata/expected/<case>.code`. All twelve cases
+here are valid inputs and exit 0.
 
 ## Verify in five minutes
 
@@ -52,15 +54,17 @@ git -C upstream-checkout checkout ae027bb70e694e2d2c44569f398d6cbcee0389b1
 # OK unofficial-calcom-slots-go: 12/12 (oracle)
 ```
 
-Neither command edits the repository. `--setup` writes only to
-`${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-calcom-slots-go` and to
-`bench/ts/node_modules`. `testdata/SHA256SUMS` records every input, expected
-output and vendored file.
+Neither command changes a tracked file. `--setup` builds `port/bin/slots` and
+`port/bin/bench` (gitignored), installs `bench/ts/node_modules`, and writes the
+toolchain state to
+`${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-calcom-slots-go`. The no-flag run
+compiles and runs the Go tests, so it needs a Go toolchain too.
+`testdata/SHA256SUMS` records every input, expected output and vendored file.
 
 ## Use it
 
 ```go
-import "github.com/pietroschiona/unofficial-calcom-slots-go/slots"
+import "github.com/pietroschiona/unofficial-calcom-slots-go/port/slots"
 ```
 
 ```go
@@ -80,12 +84,14 @@ There is no silent fallback.
 
 ## Performance
 
-The benchmark runs the upstream TypeScript and the Go port on the same host,
-both reporting their own in-process loop time (`loop_ns`) so process startup is
-excluded. On the development machine the recorded 20-run median is **18.33×**;
-repeated runs have landed between **18.3× and 18.9×**. Treat the claim as
-**about 18×**. The numbers and raw samples are in
-[bench/REPORT.md](bench/REPORT.md) and `bench/evidence/results.json`.
+The benchmark runs the upstream TypeScript and the Go port on the same host.
+Both build their inputs once, outside the timer, and report only the
+in-process slot computation (`loop_ns`); serialization and process start-up are
+excluded on both sides. On the development machine the recorded 20-run median
+is **13.34×**. Treat the claim as **about 13×**. The method and per-case numbers
+are in [bench/REPORT.md](bench/REPORT.md); the recorded medians, p95 and the
+2.0× floor are in `bench/evidence/results.json`, and a fresh `./bench/run.sh`
+writes the per-run samples to `bench/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)
 

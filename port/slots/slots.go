@@ -7,6 +7,7 @@
 package slots
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -20,26 +21,21 @@ import (
 // Range is a bookable window. Instants are absolute.
 type Range struct{ Start, End time.Time }
 
-// FromUser and ToUser mirror IFromUser and IToUser upstream.
-type FromUser struct {
-	ID          int     `json:"id"`
-	DisplayName *string `json:"displayName"`
-}
+// FromUser and ToUser are kept as the upstream JSON objects, not as narrow
+// structs: upstream spreads them verbatim, so unknown fields must survive and
+// absent fields must stay absent.
+type FromUser = json.RawMessage
 
-type ToUser struct {
-	ID          int     `json:"id"`
-	Username    *string `json:"username"`
-	DisplayName *string `json:"displayName"`
-}
+type ToUser = json.RawMessage
 
 // OutOfOffice mirrors one entry of IOutOfOfficeData.
 type OutOfOffice struct {
-	FromUser         *FromUser `json:"fromUser"`
-	ToUser           *ToUser   `json:"toUser"`
-	Reason           *string   `json:"reason"`
-	Emoji            *string   `json:"emoji"`
-	Notes            *string   `json:"notes"`
-	ShowNotePublicly *bool     `json:"showNotePublicly"`
+	FromUser         json.RawMessage `json:"fromUser"`
+	ToUser           json.RawMessage `json:"toUser"`
+	Reason           *string         `json:"reason"`
+	Emoji            *string         `json:"emoji"`
+	Notes            *string         `json:"notes"`
+	ShowNotePublicly json.RawMessage `json:"showNotePublicly"`
 }
 
 // Input carries the arguments upstream's getSlots receives. The invitee date is
@@ -60,38 +56,62 @@ type Input struct {
 type Slot struct {
 	Time             time.Time
 	Away             bool
-	FromUser         *FromUser
-	ToUser           *ToUser
+	FromUser         json.RawMessage
+	ToUser           json.RawMessage
 	Reason           *string
 	Emoji            *string
 	Notes            *string
-	ShowNotePublicly *bool
+	ShowNotePublicly json.RawMessage
 }
 
 const isoMillis = "2006-01-02T15:04:05.000Z"
 
-// MarshalJSON writes the wire shape the oracle produces.
+// MarshalJSON writes the wire shape the oracle produces. User objects and
+// showNotePublicly are copied from the input, as upstream spreads them.
 func (s Slot) MarshalJSON() ([]byte, error) {
 	type wire struct {
-		Time             string    `json:"time"`
-		Away             bool      `json:"away,omitempty"`
-		FromUser         *FromUser `json:"fromUser,omitempty"`
-		ToUser           *ToUser   `json:"toUser,omitempty"`
-		Reason           *string   `json:"reason,omitempty"`
-		Emoji            *string   `json:"emoji,omitempty"`
-		Notes            *string   `json:"notes,omitempty"`
-		ShowNotePublicly *bool     `json:"showNotePublicly,omitempty"`
+		Time             string          `json:"time"`
+		Away             bool            `json:"away,omitempty"`
+		FromUser         json.RawMessage `json:"fromUser,omitempty"`
+		ToUser           json.RawMessage `json:"toUser,omitempty"`
+		Reason           *string         `json:"reason,omitempty"`
+		Emoji            *string         `json:"emoji,omitempty"`
+		Notes            *string         `json:"notes,omitempty"`
+		ShowNotePublicly json.RawMessage `json:"showNotePublicly,omitempty"`
 	}
 	return json.Marshal(wire{
 		Time:             s.Time.UTC().Format(isoMillis),
 		Away:             s.Away,
-		FromUser:         s.FromUser,
-		ToUser:           s.ToUser,
+		FromUser:         compactOrNil(s.FromUser),
+		ToUser:           compactOrNil(s.ToUser),
 		Reason:           s.Reason,
 		Emoji:            s.Emoji,
 		Notes:            s.Notes,
-		ShowNotePublicly: s.ShowNotePublicly,
+		ShowNotePublicly: compactRaw(s.ShowNotePublicly),
 	})
+}
+
+// compactRaw returns the value compacted, or nil when it is absent. A JSON
+// null is kept: upstream emits showNotePublicly whenever the key exists.
+func compactRaw(raw json.RawMessage) json.RawMessage {
+	if len(raw) == 0 {
+		return nil
+	}
+	var buf bytes.Buffer
+	if err := json.Compact(&buf, raw); err != nil {
+		return nil
+	}
+	return buf.Bytes()
+}
+
+// compactOrNil is compactRaw plus dropping JSON null, for the user objects:
+// upstream spreads them only when they are truthy.
+func compactOrNil(raw json.RawMessage) json.RawMessage {
+	out := compactRaw(raw)
+	if len(out) == 0 || string(out) == "null" {
+		return nil
+	}
+	return out
 }
 
 // GetSlots mirrors getSlots(dateRanges, …) upstream. now replaces the implicit
@@ -185,7 +205,7 @@ func GetSlots(in Input, now time.Time) ([]Slot, error) {
 				if truthy(ooo.Emoji) {
 					item.Emoji = ooo.Emoji
 				}
-				if truthy(ooo.Notes) && truthyBool(ooo.ShowNotePublicly) {
+				if truthy(ooo.Notes) && showNoteTrue(ooo.ShowNotePublicly) {
 					item.Notes = ooo.Notes
 				}
 				item.ShowNotePublicly = ooo.ShowNotePublicly
@@ -270,7 +290,11 @@ func minimumOfOne(v int) int {
 
 func truthy(p *string) bool { return p != nil && *p != "" }
 
-func truthyBool(p *bool) bool { return p != nil && *p }
+// showNoteTrue mirrors `notes && showNotePublicly` upstream: only a truthy
+// showNotePublicly lets the note through, so false and null both block it.
+func showNoteTrue(raw json.RawMessage) bool {
+	return string(compactRaw(raw)) == "true"
+}
 
 func scheduleInterval(frequency float64) float64 {
 	interval := 1.0
