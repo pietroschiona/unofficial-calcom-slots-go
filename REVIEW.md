@@ -8,17 +8,16 @@ a human: no person has signed this repository, and nothing here should be read
 as a human endorsement. The agent could read files and run commands but not
 modify the tree.
 
-Command, for anyone re-running it: `scripts/independent-review.sh <repo> <out>`
-in the private factory, or directly
+Command, for anyone re-running it:
 `codex exec -s read-only -C . "<the review prompt>"`. Reproducing the *checks*
 needs only `./verify.sh`.
 
-Scope: the working tree, the port, corpus and gate, the benchmark scripts and
+Scope: the working tree, the port, corpus and check, the benchmark scripts and
 evidence, the documentation claims, and the CI configuration.
 
 Limits: the sandbox had no writable build cache, no Docker socket and no
 network, so the agent did not run `go test`, `go vet`, `./verify.sh`, the
-negative gate or the benchmark end to end; it used the prebuilt binary and the
+negative check or the benchmark end to end; it used the prebuilt binary and the
 recorded artifacts. It also could not fetch the pinned upstream commit, so the
 oracle run it did proves parity with the vendored files, not with GitHub.
 
@@ -54,11 +53,11 @@ oracle run it did proves parity with the vendored files, not with GitHub.
    **Fixed**: `EVIDENCE.md` now says the command reproduces the claim and the
    artifact is the recorded run the number came from; the hash is recomputed by
    hand with `sha256sum`.
-5. **Medium — the gate could accept a stale binary, and `HEAD` was not the
+5. **Medium — the check could accept a stale binary, and `HEAD` was not the
    reviewed tree.** `verify.sh` checked only `HEAD` and the binary hash, not
    the sources; the tree was dirty during the review.
    **Fixed**: `verify.sh --setup` records a SHA-256 of every tracked Go source
-   plus `go.mod`, and the gate fails when the sources change without a new
+   plus `go.mod`, and the check fails when the sources change without a new
    setup. The changes reviewed here are committed; a clone of `HEAD` is the
    reviewed tree. The README's "including the exit code" is accurate in
    mechanism: `verify.sh` compares `<case>.code` when present; all twelve
@@ -88,4 +87,4 @@ oracle run it did proves parity with the vendored files, not with GitHub.
 
 `./verify.sh` and `./verify.sh --oracle --upstream DIR` are the commands a
 reviewer runs first. If either fails, the claim in `PROOF.md` does not hold.
-`./scripts/verify-negative.sh` proves the gate can fail.
+`./scripts/verify-negative.sh` proves the check can fail.
