@@ -1,0 +1,9 @@
+{
+  "claim": "about 18x",
+  "median": 18.33,
+  "observed": [18.3, 18.9],
+  "metric": "loop_ns",
+  "runs": 20,
+  "host": "Linux 7.0.0-43-generic x86_64, Go 1.25.1",
+  "date": "2026-11-24"
+}

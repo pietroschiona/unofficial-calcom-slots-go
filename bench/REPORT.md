@@ -46,3 +46,5 @@ corpus-specific shortcut, caching or lookup table was added.
 make install     # npm ci in bench/ts
 ./bench/run.sh
 ```
+
+Canonical claim (source: `bench/PUBLIC.json`): **about 18×**.
