@@ -218,7 +218,7 @@ func correctedStart(slot zoneTime, r Range, interval float64, optimized bool, lo
 	return slot
 }
 
-// zoneTime models the dayjs object after .tz(zone): a wall clock frozen at the
+// zoneTime models the dayjs object after .tz(zone): a wall clock pinned at the
 // offset in force when .tz() was called, so later adds move the wall clock and
 // never re-derive the offset. startOf("hour") is the one operation that does
 // re-derive it, because the upstream plugin reconstructs the hour through

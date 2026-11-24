@@ -1,4 +1,4 @@
-// Shared oracle logic: freeze the clock, run Cal.com's getSlots, serialize slots.
+// Shared oracle logic: pin the clock, run Cal.com's getSlots, serialize slots.
 import fs from "node:fs";
 
 export type Scenario = {
@@ -18,7 +18,7 @@ export type Scenario = {
 type Deps = { dayjs: any; getSlots: (input: any) => any[] };
 
 let currentNowMs = 0;
-let frozen = false;
+let pinned = false;
 let depsPromise: Promise<Deps> | null = null;
 
 /**
@@ -26,9 +26,9 @@ let depsPromise: Promise<Deps> | null = null;
  * currentNowMs, which getSlotItems sets to the scenario's `now`, so every
  * scenario sees the same instant it declares.
  */
-function installFrozenClock(): void {
-  if (frozen) return;
-  frozen = true;
+function installPinnedClock(): void {
+  if (pinned) return;
+  pinned = true;
   const RealDate = Date;
   class FixedDate extends RealDate {
     constructor(...args: any[]) {
@@ -46,7 +46,7 @@ function installFrozenClock(): void {
 }
 
 async function loadDeps(): Promise<Deps> {
-  installFrozenClock();
+  installPinnedClock();
   if (!depsPromise) {
     depsPromise = (async () => {
       const { default: dayjs } = await import("@calcom/dayjs");

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 // Command slots renders one scenario file to a single JSON line.
 package main
 

@@ -50,7 +50,7 @@ a string instead.
 ## Known deviations
 
 - **Time source.** Upstream calls `dayjs.utc()`; the port takes `now` as a
-  parameter. The oracle freezes `Date` to the scenario's `now`.
+  parameter. The oracle pins `Date` to the scenario's `now`.
 - **dayjs fixed-offset arithmetic is reproduced, not fixed.** After `.tz(zone)`
   dayjs stores the offset in force at that instant and never re-derives it;
   `startOf("hour")` is the only operation that re-derives it (through

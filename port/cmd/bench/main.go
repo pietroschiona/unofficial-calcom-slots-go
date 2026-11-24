@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 // Command bench measures the in-process cost of computing slots for every
 // scenario in a corpus. The loop is timed, so process start-up is excluded.
 package main

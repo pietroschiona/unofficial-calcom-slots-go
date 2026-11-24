@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "Oracle harness: runs Cal.com's getSlots (vendored verbatim) on frozen scenarios.",
+  "description": "Oracle harness: runs Cal.com's getSlots (vendored verbatim) on recorded scenarios.",
   "dependencies": {
     "dayjs": "1.11.4",
     "zod": "3.25.76"

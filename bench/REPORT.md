@@ -23,8 +23,8 @@ drifts from the pre-computed slot count.
 | median loop, 12 scenarios × 50 reps | 342.22 ms | 18.07 ms | **18.94×** |
 | p95 | 357.01 ms | 18.22 ms | 19.60× |
 
-Gate threshold is 2.0×; the run passed with 18.94×. Evidence:
-`bench/evidence/results.json` (factory run) and `bench/results.json` (repo-local
+The comparison floor is 2.0×; the run passed with 18.94×. Evidence:
+`bench/evidence/results.json` (recorded run) and `bench/results.json` (repo-local
 `bench/run.sh`, 18.42×, same 5-run median scheme).
 
 ## Why the Go side is faster here
@@ -32,7 +32,7 @@ Gate threshold is 2.0×; the run passed with 18.94×. Evidence:
 The upstream loop spends its time in dayjs: every slot start is a Dayjs object,
 `add`/`minute`/`isAfter` round-trip through getters and offset bookkeeping, and
 `startOf("hour")` re-parses a formatted string. The Go port keeps each candidate
-as a wall-clock `time.Time` plus a frozen offset (a value type, no allocation per
+as a wall-clock `time.Time` plus a pinned offset (a value type, no allocation per
 step) and never formats a string inside the loop except the dedupe key. No
 corpus-specific shortcut, caching or lookup table was added.
 

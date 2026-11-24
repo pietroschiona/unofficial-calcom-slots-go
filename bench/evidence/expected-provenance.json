@@ -1,0 +1,78 @@
+{
+  "generated": "2026-11-24",
+  "command": "sh bench/oracle.sh <case>",
+  "upstream": {
+    "repository": "https://github.com/calcom/cal.com",
+    "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+    "files": {
+      "packages/features/schedules/lib/slots.ts": "629b5e7ab88bb69ef8a626dddf6abe3144d1265795238586c34d2420036da8c9",
+      "packages/dayjs/index.ts": "206cc8371918ab126be2e95f8fc8e34da53bdeda52365ed5e8c62ac0bdb1eb95",
+      "packages/dayjs/plugins/business-days-plugin.ts": "8b623438293585c016277d23fd3c49594101565aadb2d4611cc071a9e27838eb",
+      "packages/lib/dayjs/index.ts": "51f7eb05fc89bc23b4546812050643070816bf0c6a74f68f44f9ef96204f6080",
+      "packages/lib/dayjs/timeZone.schema.ts": "eb62c140c3629c1e3399d8a62d828dc75d24e73e59a198e2ee7a57f250d1fbf9"
+    }
+  },
+  "runtime": "node 24.22.3, dayjs 1.11.4, zod 3.25.76, tsx 4.20.3, TZ=UTC",
+  "cases": [
+    {
+      "case": "testdata/corpus/01-basic.json",
+      "expected": "testdata/expected/01-basic.out",
+      "sha256": "f8fa72ea2ffc6410be5b74f51a294ca4cfaced8e55258db4f6fb370419ddfeac"
+    },
+    {
+      "case": "testdata/corpus/02-min-notice.json",
+      "expected": "testdata/expected/02-min-notice.out",
+      "sha256": "9638763fd98d0431a9b67da02aefebc241cf004d403db71dd6d3c4c37e4351c1"
+    },
+    {
+      "case": "testdata/corpus/03-offset-start.json",
+      "expected": "testdata/expected/03-offset-start.out",
+      "sha256": "4bf6d21c1b812dc3fa7b577860435b19616d50b049c57b6c32c43875e856dc9a"
+    },
+    {
+      "case": "testdata/corpus/04-overlapping-ranges.json",
+      "expected": "testdata/expected/04-overlapping-ranges.out",
+      "sha256": "c8681a632467b179036827fedc9fa92ff9dca8dedcdb0572e775e5abf5d4ba2b"
+    },
+    {
+      "case": "testdata/corpus/05-optimized-hour.json",
+      "expected": "testdata/expected/05-optimized-hour.out",
+      "sha256": "79dc1eb4f221733a51fb500616e6e3ecfc165153609d9efeb8f62c5ebf59a55b"
+    },
+    {
+      "case": "testdata/corpus/06-optimized-fifteen.json",
+      "expected": "testdata/expected/06-optimized-fifteen.out",
+      "sha256": "9bcbbbb1e84d7282996f49b0950d7cf6f55282cd633c2dbe9fc7d5f90cf5a01e"
+    },
+    {
+      "case": "testdata/corpus/07-optimized-five.json",
+      "expected": "testdata/expected/07-optimized-five.out",
+      "sha256": "461fd9074348de88cc3c2c34111d17de24f79be23a911c5f5225ddc1584456fc"
+    },
+    {
+      "case": "testdata/corpus/08-optimized-unchanged.json",
+      "expected": "testdata/expected/08-optimized-unchanged.out",
+      "sha256": "5203d5e48f60f48cb392d65672f5fea00e96d1cafec443910945e0ddff30dce4"
+    },
+    {
+      "case": "testdata/corpus/09-dst-spring.json",
+      "expected": "testdata/expected/09-dst-spring.out",
+      "sha256": "0faef2264e22d779497e5eb16d648ddc44a71c869f24c7f1e464895429f7d058"
+    },
+    {
+      "case": "testdata/corpus/10-dst-fall-ambiguous.json",
+      "expected": "testdata/expected/10-dst-fall-ambiguous.out",
+      "sha256": "d0f7c6803e956abd51be661fe5c08abf2786323423d2cae1d7674a1fe814b4f6"
+    },
+    {
+      "case": "testdata/corpus/11-out-of-office.json",
+      "expected": "testdata/expected/11-out-of-office.out",
+      "sha256": "a85cc0118aa943c86dba27a6cc61544faacf125eba057db0c2de5b3771f2af6d"
+    },
+    {
+      "case": "testdata/corpus/12-kolkata-half-hour.json",
+      "expected": "testdata/expected/12-kolkata-half-hour.out",
+      "sha256": "b0f82c77fec01d2d2fc95a43220c7478e542f432e9110a9d4dce5493cc6b040a"
+    }
+  ]
+}

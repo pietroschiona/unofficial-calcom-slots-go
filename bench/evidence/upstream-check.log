@@ -1,0 +1,25 @@
+# Upstream check — unofficial-calcom-slots-go
+
+Checked: 2026-11-24
+
+- Repository: https://github.com/calcom/cal.com
+- Pinned commit in UPSTREAM.md: ae027bb70e694e2d2c44569f398d6cbcee0389b1
+- Checkout HEAD: ae027bb70e694e2d2c44569f398d6cbcee0389b1
+- Pin comparison: HEAD equals the pinned commit
+
+Command, run from the upstream checkout root:
+
+    sha256sum -c bench/evidence/upstream-files.sha256
+
+Output:
+
+    packages/features/schedules/lib/slots.ts: OK
+    packages/dayjs/index.ts: OK
+    packages/dayjs/plugins/business-days-plugin.ts: OK
+    packages/lib/dayjs/index.ts: OK
+    packages/lib/dayjs/timeZone.schema.ts: OK
+
+The vendored copies under `bench/ts/upstream` have the same SHA-256 values, so
+the oracle runs the files that the pinned upstream commit contains.
+`bench/ts/upstream/lib-sentryWrapper.ts` is a local shim, not an upstream file;
+it is listed in `UPSTREAM.md` and excluded from the pin.

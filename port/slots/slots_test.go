@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package slots
 
 import (
@@ -9,11 +12,12 @@ import (
 	"time"
 )
 
-func TestFrozenCorpus(t *testing.T) {
+func TestCorpusParity(t *testing.T) {
 	corpus, err := filepath.Glob("../../testdata/corpus/*.json")
 	if err != nil || len(corpus) == 0 {
 		t.Fatalf("no corpus files: %v", err)
 	}
+	t.Logf("cases: %d", len(corpus))
 	for _, path := range corpus {
 		path := path
 		t.Run(filepath.Base(path), func(t *testing.T) {

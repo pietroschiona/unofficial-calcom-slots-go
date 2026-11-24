@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package slots
 
 import (
@@ -10,17 +13,17 @@ import (
 // benchmark. now and inviteeDate are RFC 3339 instants; timeZone replaces the
 // invitee Date object upstream reads the zone from.
 type Scenario struct {
-	Now                      string                  `json:"now"`
-	TimeZone                 string                  `json:"timeZone"`
-	InviteeDate              string                  `json:"inviteeDate"`
-	Frequency                int                     `json:"frequency"`
-	EventLength              int                     `json:"eventLength"`
-	OffsetStart              int                     `json:"offsetStart"`
-	MinimumBookingNotice     int                     `json:"minimumBookingNotice"`
-	ShowOptimizedSlots       *bool                   `json:"showOptimizedSlots"`
+	Now                      string                        `json:"now"`
+	TimeZone                 string                        `json:"timeZone"`
+	InviteeDate              string                        `json:"inviteeDate"`
+	Frequency                int                           `json:"frequency"`
+	EventLength              int                           `json:"eventLength"`
+	OffsetStart              int                           `json:"offsetStart"`
+	MinimumBookingNotice     int                           `json:"minimumBookingNotice"`
+	ShowOptimizedSlots       *bool                         `json:"showOptimizedSlots"`
 	DateRanges               []struct{ Start, End string } `json:"dateRanges"`
-	DatesOutOfOffice         map[string]OutOfOffice `json:"datesOutOfOffice"`
-	DatesOutOfOfficeTimeZone string                  `json:"datesOutOfOfficeTimeZone"`
+	DatesOutOfOffice         map[string]OutOfOffice        `json:"datesOutOfOffice"`
+	DatesOutOfOfficeTimeZone string                        `json:"datesOutOfOfficeTimeZone"`
 }
 
 // Parse turns a Scenario into GetSlots arguments.
