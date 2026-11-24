@@ -1,7 +1,7 @@
 # Verify this port in 30 minutes
 
-You need: Go 1.25 or newer, and Node 20 with npm. The Node packages are pinned
-by `package-lock.json`.
+You need: Go 1.25 or newer, and Node 20 or newer with npm (checked on Node 24,
+npm 11). The Node packages are pinned by `package-lock.json`.
 
 1. Get the repository and enter it:
    `git clone https://github.com/pietroschiona/unofficial-calcom-slots-go`.
