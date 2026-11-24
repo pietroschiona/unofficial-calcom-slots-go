@@ -1,6 +1,6 @@
 # Benchmark report — Cal.com slots
 
-Date: 2026-11-23. Machine: Linux 7.0.0-43-generic, x86_64, Node 24.22.3 with the
+Date: 2026-11-24. Machine: Linux 7.0.0-43-generic, x86_64, Node 24.22.3 with the
 pinned harness in `bench/ts` (dayjs 1.11.4, zod 3.25.76, tsx 4.20.3), host
 clock pinned to `TZ=UTC`.
 
@@ -18,14 +18,17 @@ drifts from the pre-computed slot count.
 
 ## Result
 
+Recorded run: 2 warmup runs per side, then 20 measured runs per side,
+alternating order.
+
 | metric | source (TypeScript) | target (Go) | ratio |
 |---|---|---|---|
-| median loop, 12 scenarios × 50 reps | 342.22 ms | 18.07 ms | **18.94×** |
-| p95 | 357.01 ms | 18.22 ms | 19.60× |
+| median loop, 12 scenarios × 50 reps | 335.20 ms | 18.29 ms | **18.33×** |
+| p95 | 348.75 ms | 19.27 ms | 18.10× |
 
-The comparison floor is 2.0×; the run passed with 18.94×. Evidence:
-`bench/evidence/results.json` (recorded run) and `bench/results.json` (repo-local
-`bench/run.sh`, 18.42×, same 5-run median scheme).
+The comparison floor is 2.0×; the run passed with 18.33×. Evidence:
+`bench/evidence/results.json` (recorded run). A local `./bench/run.sh` writes
+its own run to `bench/results.json`.
 
 ## Why the Go side is faster here
 
@@ -42,15 +45,3 @@ corpus-specific shortcut, caching or lookup table was added.
 make install     # npm ci in bench/ts
 ./bench/run.sh
 ```
-
-`TZ=UTC` is part of the contract, not a convenience: dayjs' timezone plugin does
-host-local arithmetic, so on a non-UTC host the upstream side produces different
-instants. See `UPSTREAM.md`.
-
-## Limits of the claim
-
-This is a single-machine measurement of one module on twelve scenarios. It says
-the Go port removes the dayjs object overhead per slot; it does not claim the
-same ratio for range construction, database access or the rest of the Cal.com
-stack, none of which is ported. Scenarios are small on purpose — they are a
-correctness fixture first and a benchmark second.

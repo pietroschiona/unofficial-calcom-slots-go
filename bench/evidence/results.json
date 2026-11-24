@@ -1,9 +1,10 @@
 {
   "ok": true,
-  "overall_speedup": 18.94320916583475,
+  "minimum_speedup": 2.0,
+  "overall_speedup": 18.33156703253974,
   "metric": "loop_ns",
-  "runs": 5,
-  "warmup": 1,
+  "runs": 20,
+  "warmup": 2,
   "machine": {
     "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
     "cpu": "",
@@ -12,11 +13,11 @@
   "results": [
     {
       "case": "corpus",
-      "source_median_s": 0.342223944,
-      "target_median_s": 0.018065785,
-      "source_p95_s": 0.357006669,
-      "target_p95_s": 0.018224554,
-      "speedup": 18.94320916583475
+      "source_median_s": 0.335201594,
+      "target_median_s": 0.018285485,
+      "source_p95_s": 0.348747161,
+      "target_p95_s": 0.019266667,
+      "speedup": 18.33156703253974
     }
   ]
 }

@@ -37,9 +37,9 @@ and `npm ci` in `bench/ts`). `--oracle` also needs a checkout of
 
 | Step | Time |
 |---|---|
-| `./verify.sh --setup` | 1 s with `node_modules` already installed |
+| `./verify.sh --setup` | 2 s with `node_modules` already installed |
 | `./verify.sh` | 0 s |
-| `./verify.sh --oracle --upstream DIR` | 6 s |
+| `./verify.sh --oracle --upstream DIR` | 7 s |
 
 These are wall-clock times on one machine; they show the order of magnitude,
 not a guarantee for yours.
