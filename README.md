@@ -54,6 +54,9 @@ git -C upstream-checkout checkout ae027bb70e694e2d2c44569f398d6cbcee0389b1
 # OK unofficial-calcom-slots-go: 12/12 (oracle)
 ```
 
+The oracle bind-mounts `upstream-checkout`, so keep it on a path Docker shares:
+Docker Desktop shares your home directory but not `/tmp`.
+
 Neither command changes a tracked file. `--setup` builds `port/bin/slots` and
 `port/bin/bench` (gitignored), installs `bench/ts/node_modules`, and writes the
 toolchain state to
