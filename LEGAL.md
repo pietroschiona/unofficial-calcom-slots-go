@@ -1,20 +1,20 @@
-# Licenza e distribuzione
+# Licence and distribution
 
-## Licenza in ingresso
+## Inbound licence
 
-**MIT** — cal.com, Copyright (c) 2020-present Cal.com, Inc. Il testo integrale è riprodotto
-verbatim in `LICENSE`.
+**MIT** — cal.com, Copyright (c) 2020-present Cal.com, Inc. The full text is reproduced verbatim
+in `LICENSE`.
 
-## Licenza in uscita
+## Outbound licence
 
-**MIT**, la stessa del monte sorgente. Port indipendente in Go della logica di slot.
+**MIT**, the same as upstream. An independent Go port of the slot logic.
 
-## Obblighi
+## Obligations
 
-- Conservare il testo di licenza e l'avviso di copyright (`LICENSE`, `NOTICE`).
-- Non usare il nome «Cal.com» per suggerire approvazione o affiliazione (`TRADEMARKS.md`).
-- Nessuna garanzia, come da testo MIT.
+- Keep the licence text and the copyright notice (`LICENSE`, `NOTICE`).
+- Do not use the name "Cal.com" to suggest approval or affiliation (`TRADEMARKS.md`).
+- No warranty, as stated in the MIT text.
 
-## Uso commerciale
+## Commercial use
 
-Consentito senza condizioni ulteriori oltre agli obblighi sopra.
+Permitted without further conditions beyond the obligations above.
