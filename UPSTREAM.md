@@ -1,6 +1,6 @@
 # Upstream provenance
 
-- Repository: `calcom/cal.com`
+- Repository: `calcom/cal.com` (https://github.com/calcom/cal.com)
 - Commit: `ae027bb70e694e2d2c44569f398d6cbcee0389b1` (main, 2026-11-13)
 - Licence: MIT (`LICENSE`, byte-identical to upstream)
 
