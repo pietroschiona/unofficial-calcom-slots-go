@@ -1,9 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+// SPDX-License-Identifier: MIT
+
 // Package slots is an independent Go port of Cal.com's getSlots
 // (packages/features/schedules/lib/slots.ts). It reproduces the dayjs-based
 // slot arithmetic, including its fixed-offset behaviour across DST boundaries.
-//
-// SPDX-FileCopyrightText: 2026 Pietro Schiona
-// SPDX-License-Identifier: MIT
 package slots
 
 import (
