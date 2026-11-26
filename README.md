@@ -91,10 +91,11 @@ The benchmark runs the upstream TypeScript and the Go port on the same host.
 Both build their inputs once, outside the timer, and report only the
 in-process slot computation (`loop_ns`); serialization and process start-up are
 excluded on both sides. On the development machine the recorded 20-run median
-is **13.34×**. Treat the claim as **about 13×**. The method and per-case numbers
-are in [bench/REPORT.md](bench/REPORT.md); the recorded medians, p95 and the
-2.0× floor are in `bench/evidence/results.json`, and a fresh `./bench/run.sh`
-writes the per-run samples to `bench/results.json`.
+is **13.34×**. Treat the claim as **about 13×**. Measured 2026-11-24. The
+method and per-case numbers are in [bench/REPORT.md](bench/REPORT.md); the
+recorded medians, p95 and the 2.0× floor are in `bench/evidence/results.json`,
+and a fresh `./bench/run.sh` writes the per-run samples to
+`bench/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)
 
