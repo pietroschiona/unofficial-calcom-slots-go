@@ -1,5 +1,9 @@
 # unofficial-calcom-slots-go
 
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8.svg)
+![verified 12/12](https://img.shields.io/badge/verified-12%2F12-2ea44f.svg)
+
 An independent Go port of Cal.com's slot computation
 (`packages/features/schedules/lib/slots.ts`), upstream `calcom/cal.com` @
 `ae027bb`, MIT.
@@ -11,6 +15,15 @@ This repository is MIT; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 This is an unofficial project. It is not affiliated with, endorsed by, or
 sponsored by Cal.com, Inc. Cal.com is a trademark of its owner; see
 [TRADEMARKS.md](TRADEMARKS.md). Vendored upstream files keep their copyright.
+
+## Proof at a glance
+
+| Cases | Median speedup | Acceptance floor | Measured | Host |
+|---:|---:|---:|---|---|
+| 12 | 13.34× | 2.0× | 2026-11-24 | Linux 7.0.0-43-generic x86_64, Go 1.25.1 |
+
+Published claim: "about 13x". Figures from `bench/PUBLIC.json` and
+`bench/evidence/results.json`; the chart check is in [VERIFY.md](VERIFY.md).
 
 ## How verification works
 
@@ -90,16 +103,20 @@ There is no silent fallback.
 The benchmark runs the upstream TypeScript and the Go port on the same host.
 Both build their inputs once, outside the timer, and report only the
 in-process slot computation (`loop_ns`); serialization and process start-up are
-excluded on both sides. On the development machine the recorded 20-run median
-is **13.34×**. Treat the claim as **about 13×**. Measured 2026-11-24. The
-method and per-case numbers are in [bench/REPORT.md](bench/REPORT.md); the
-recorded medians, p95 and the 2.0× floor are in `bench/evidence/results.json`,
+excluded on both sides. The published figures are in [Proof at a glance](#proof-at-a-glance).
+The method and per-case numbers are in [bench/REPORT.md](bench/REPORT.md); the
+recorded medians, p95 and the acceptance floor are in `bench/evidence/results.json`,
 and a fresh `./bench/run.sh` writes the per-run samples to
-`bench/results.json`.
+`bench/results.json`. Both charts are generated from that evidence by
+`scripts/charts.py`; see [docs/CHARTS.md](docs/CHARTS.md).
 
 ![Measured speedup](docs/img/speedup.svg)
 
-Treat the number as one machine, one run, not a promise.
+Measured speedup per case against upstream, with the acceptance floor; one machine, one run, not a promise.
+
+![Latency per case](docs/img/latency.svg)
+
+Median upstream and Go-port latency per case from the same evidence; lower is better, start-up and serialization excluded.
 
 ## Limits
 
@@ -117,5 +134,7 @@ Treat the number as one machine, one run, not a promise.
 - [UPSTREAM.md](UPSTREAM.md) — commit, files, what was ported and what was not.
 - [REVIEW.md](REVIEW.md) — what was checked, by the author, and known limits.
 - [bench/REPORT.md](bench/REPORT.md) — method, per-case numbers, caveats.
+- [scripts/charts.py](scripts/charts.py) — regenerates both SVGs from the evidence; `--check` detects drift.
+- [docs/CHARTS.md](docs/CHARTS.md) — inputs, outputs and what the charts do not prove.
 - [HISTORY.md](HISTORY.md) — dated record of verification runs.
 - [LICENSE](LICENSE), [NOTICE](NOTICE), [TRADEMARKS.md](TRADEMARKS.md).

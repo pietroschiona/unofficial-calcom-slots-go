@@ -1,7 +1,8 @@
 GO ?= go
+PY ?= python3
 HARNESS := bench/ts
 
-.PHONY: all build test corpus oracle bench install clean
+.PHONY: all build test corpus oracle bench install clean charts charts-check verify
 
 all: build test
 
@@ -28,3 +29,12 @@ bench: build
 
 clean:
 	rm -f port/bin/slots port/bin/bench bench/results.json
+
+charts:
+	$(PY) scripts/charts.py
+
+charts-check:
+	$(PY) scripts/charts.py --check
+
+verify: charts-check
+	./verify.sh
