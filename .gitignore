@@ -1,3 +1,6 @@
 port/bin/
 bench/results.json
 bench/ts/node_modules/
+
+__pycache__/
+*.pyc
