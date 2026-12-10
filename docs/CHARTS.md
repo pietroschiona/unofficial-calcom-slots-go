@@ -53,3 +53,8 @@ of the runs; they are not a promise of speedup on a different host, input or
 version. Latency excludes process start-up and serialization on both sides.
 The raw samples and the method are in `bench/evidence/results.json` and
 `bench/REPORT.md`; the published claim is in `bench/PUBLIC.json`.
+
+## Unit tests
+
+`make charts-test` runs `tests/test_charts.py`: fractional tick labels, the
+fail-closed axis, and byte-identical output across two builds. CI runs it.

@@ -2,7 +2,7 @@
   <title>Latency per case: upstream vs Go port</title>
   <rect width="720" height="208.0" fill="#ffffff"/>
   <text x="24.0" y="26.0" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.0" font-weight="600" fill="#191919" text-anchor="start">Latency per case: upstream vs Go port</text>
-  <text x="24.0" y="46.0" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" fill="#666666" text-anchor="start">milliseconds · lower is better · 12 scenarios per run</text>
+  <text x="24.0" y="46.0" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" fill="#666666" text-anchor="start">milliseconds · lower is better · 12 scenarios × 50 repeats</text>
   <rect x="192" y="53" width="10" height="10" fill="#f47230"/>
   <text x="208.0" y="62.0" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" fill="#666666" text-anchor="start">upstream</text>
   <rect x="280" y="53" width="10" height="10" fill="#257de0"/>
