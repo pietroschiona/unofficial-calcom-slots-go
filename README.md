@@ -3,6 +3,7 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8.svg)
 ![verified 12/12](https://img.shields.io/badge/verified-12%2F12-2ea44f.svg)
+[![CI](https://github.com/pietroschiona/unofficial-calcom-slots-go/actions/workflows/ci.yml/badge.svg)](https://github.com/pietroschiona/unofficial-calcom-slots-go/actions/workflows/ci.yml)
 
 An independent Go port of Cal.com's slot computation
 (`packages/features/schedules/lib/slots.ts`), upstream `calcom/cal.com` @
